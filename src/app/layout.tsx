@@ -7,8 +7,12 @@ import { ThemeProvider } from 'next-themes';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Pramod Portal - Find Your Dream Job',
-  description: 'Modern job portal connecting talent with opportunities',
+  title: {
+    default: 'Pramod Portal | Find your next opportunity',
+    template: '%s | Pramod Portal',
+  },
+  applicationName: 'Pramod Portal',
+  description: 'Find meaningful work, connect with great teams, and take the next step in your career.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

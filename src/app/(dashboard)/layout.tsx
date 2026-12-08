@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import Sidebar from '@/components/Sidebar';
 import { FiMenu, FiSearch, FiBell } from 'react-icons/fi';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -53,7 +54,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/85 backdrop-blur-xl dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-4 z-30">
             <div className="flex items-center"><button aria-label="Open navigation" onClick={() => setMobileSidebar(true)} className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
               <FiMenu className="text-xl text-slate-700 dark:text-slate-300" />
-            </button><span className="ml-3 text-base font-bold tracking-tight text-slate-900 dark:text-white">Pramod<span className="text-emerald-600">Portal</span></span></div>
+            </button><div className="ml-2"><BrandLogo size="sm" /></div></div>
             <div className="flex items-center gap-2"><button aria-label="Search" onClick={() => router.push('/jobs')} className="rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><FiSearch /></button><button aria-label="Notifications" className="relative rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><FiBell /><span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500" /></button></div>
           </div>
         </>

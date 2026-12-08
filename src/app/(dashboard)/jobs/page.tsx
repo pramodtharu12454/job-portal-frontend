@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { jobsAPI, categoriesAPI } from '@/lib/api';
 import { FiBriefcase, FiSearch, FiMapPin, FiClock, FiSliders, FiArrowRight, FiX, FiChevronDown } from 'react-icons/fi';
+import BrandLogo from '@/components/BrandLogo';
 
 function JobsPage() {
   const { user, logout } = useAuth();
@@ -68,10 +69,7 @@ function JobsPage() {
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center"><FiBriefcase className="text-white" /></div>
-              <span className="text-lg font-bold text-slate-900 dark:text-white">Pramod Portal</span>
-            </Link>
+            <BrandLogo size="sm" />
             <div className="flex-1 flex gap-3">
               <div className="relative flex-1 max-w-md">
                 <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />

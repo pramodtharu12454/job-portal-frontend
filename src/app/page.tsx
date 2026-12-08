@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { jobsAPI, categoriesAPI } from '@/lib/api';
+import BrandLogo from '@/components/BrandLogo';
 import { FiBriefcase, FiUsers, FiTrendingUp, FiSearch, FiMapPin, FiClock, FiArrowRight, FiChevronDown, FiSun, FiMoon, FiCheckCircle } from 'react-icons/fi';
 
 export default function Home() {
@@ -44,10 +45,7 @@ export default function Home() {
     <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-white">
       <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20"><FiBriefcase className="text-xl" /></div>
-            <span className="text-lg font-bold tracking-tight">Pramod<span className="text-emerald-600">Portal</span></span>
-          </Link>
+          <BrandLogo />
           <div className="hidden items-center gap-8 md:flex">
             <Link className="text-sm font-medium text-slate-600 transition hover:text-emerald-700 dark:text-slate-300" href="/jobs">Find jobs</Link>
             <Link className="text-sm font-medium text-slate-600 transition hover:text-emerald-700 dark:text-slate-300" href="/register?role=employee">For employers</Link>
@@ -107,7 +105,7 @@ export default function Home() {
         <section className="px-5 pb-16 sm:px-8 sm:pb-20"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl bg-emerald-800 px-7 py-10 text-white sm:flex-row sm:items-center sm:px-12"><div><p className="text-sm font-semibold text-emerald-200">Ready for what’s next?</p><h2 className="mt-2 text-3xl font-bold tracking-tight">Your next opportunity is waiting.</h2></div><div className="flex gap-3"><Link href="/jobs" className="rounded-full bg-white px-5 py-3 text-sm font-bold text-emerald-900 transition hover:bg-emerald-50">Explore jobs</Link><Link href="/register?role=employee" className="rounded-full border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Hire talent</Link></div></div></section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8"><Link href="/" className="flex items-center gap-2 font-bold"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white"><FiBriefcase /></span>Pramod<span className="-ml-2 text-emerald-600">Portal</span></Link><div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500"><Link href="/jobs" className="hover:text-emerald-700">Find jobs</Link><Link href="/register?role=employee" className="hover:text-emerald-700">For employers</Link><Link href="/help" className="hover:text-emerald-700">Help center</Link></div><p className="text-xs text-slate-400">© {new Date().getFullYear()} Pramod Portal</p></div></footer>
+      <footer className="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8"><BrandLogo size="sm" /><div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500"><Link href="/jobs" className="hover:text-emerald-700">Find jobs</Link><Link href="/register?role=employee" className="hover:text-emerald-700">For employers</Link><Link href="/help" className="hover:text-emerald-700">Help center</Link></div><p className="text-xs text-slate-400">© {new Date().getFullYear()} Pramod Portal</p></div></footer>
     </div>
   );
 }

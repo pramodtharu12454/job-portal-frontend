@@ -6,6 +6,7 @@ import { FiGrid, FiBriefcase, FiUsers, FiFileText, FiHeart, FiSettings, FiLogOut
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from 'next-themes';
 import { useState } from 'react';
+import BrandLogo from '@/components/BrandLogo';
 
 const jobseekerLinks = [
   { href: '/jobseeker/dashboard', label: 'Dashboard', icon: FiGrid },
@@ -56,12 +57,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const sidebarContent = (
     <>
       <div className="px-5 pb-5 pt-6">
-        <Link href="/" onClick={handleNav} className="flex items-center gap-2">
-          <div className="w-9 h-9 bg-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-600/20">
-            <FiBriefcase className="text-white" />
-          </div>
-          <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">Pramod<span className="text-emerald-600">Portal</span></span>
-        </Link>
+        <BrandLogo size="md" onClick={handleNav} />
       </div>
 
       <div className="px-5 pb-2 pt-4 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">Workspace</div>

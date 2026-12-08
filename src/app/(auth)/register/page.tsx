@@ -4,7 +4,8 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { FiBriefcase, FiMail, FiLock, FiUser, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiMail, FiLock, FiUser, FiEye, FiEyeOff } from 'react-icons/fi';
+import BrandLogo from '@/components/BrandLogo';
 
 function RegisterForm() {
   const searchParams = useSearchParams();
@@ -33,10 +34,7 @@ function RegisterForm() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-green-100 dark:from-slate-900 dark:to-slate-800 p-4">
       <div className="w-full max-w-md">
-        <Link href="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="w-10 h-10 bg-yellow-400 rounded-xl flex items-center justify-center"><FiBriefcase className="text-yellow-900 text-xl" /></div>
-          <span className="text-2xl font-bold text-slate-900 dark:text-white">Pramod Portal</span>
-        </Link>
+        <div className="mb-8 flex justify-center"><BrandLogo size="lg" /></div>
         <div className="card">
           <h2 className="text-2xl font-bold mb-2">Create account</h2>
           <p className="text-slate-500 dark:text-slate-400 mb-6">Start your journey today</p>
