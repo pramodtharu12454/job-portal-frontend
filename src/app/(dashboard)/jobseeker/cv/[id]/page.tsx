@@ -7,12 +7,26 @@ import { FiSave, FiArrowLeft, FiPlus, FiTrash2, FiDownload, FiPrinter, FiCamera 
 import ModernTemplate from '@/components/cv-templates/ModernTemplate';
 import ClassicTemplate from '@/components/cv-templates/ClassicTemplate';
 import EuropeanTemplate from '@/components/cv-templates/EuropeanTemplate';
+import MinimalTemplate from '@/components/cv-templates/MinimalTemplate';
+import ExecutiveTemplate from '@/components/cv-templates/ExecutiveTemplate';
+import CreativeTemplate from '@/components/cv-templates/CreativeTemplate';
+import StudioTemplate from '@/components/cv-templates/StudioTemplate';
+import BoldTemplate from '@/components/cv-templates/BoldTemplate';
+import CompactTemplate from '@/components/cv-templates/CompactTemplate';
+import MonochromeTemplate from '@/components/cv-templates/MonochromeTemplate';
 import html2pdf from 'html2pdf.js';
 
 const templates = [
   { value: 'modern', label: 'Modern', desc: 'Clean & contemporary', comp: ModernTemplate },
   { value: 'european', label: 'European', desc: 'Professional European', comp: EuropeanTemplate },
   { value: 'classic', label: 'Classic', desc: 'Traditional timeless', comp: ClassicTemplate },
+  { value: 'minimal', label: 'Minimal', desc: 'Clean, focused & ATS-friendly', comp: MinimalTemplate },
+  { value: 'executive', label: 'Executive', desc: 'Confident leadership profile', comp: ExecutiveTemplate },
+  { value: 'creative', label: 'Creative', desc: 'Expressive portfolio style', comp: CreativeTemplate },
+  { value: 'studio', label: 'Studio', desc: 'Editorial and refined', comp: StudioTemplate },
+  { value: 'bold', label: 'Bold', desc: 'A confident first impression', comp: BoldTemplate },
+  { value: 'compact', label: 'Compact', desc: 'More story on one page', comp: CompactTemplate },
+  { value: 'monochrome', label: 'Monochrome', desc: 'Timeless black and white', comp: MonochromeTemplate },
 ];
 
 export default function CVEditor() {
@@ -136,37 +150,38 @@ export default function CVEditor() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-3xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-700 px-6 py-6 text-white shadow-lg shadow-emerald-950/10 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <button onClick={() => router.push('/jobseeker/cv')} className="btn-secondary p-2"><FiArrowLeft /></button>
+          <button onClick={() => router.push('/jobseeker/cv')} aria-label="Back to CV library" className="rounded-xl border border-white/20 bg-white/10 p-2.5 transition hover:bg-white/20"><FiArrowLeft /></button>
           <div>
-            <input value={cv.title} onChange={e => update('title', e.target.value)} className="text-2xl font-bold bg-transparent border-none focus:outline-none w-48" />
-            <p className="text-slate-500 text-sm">CV Builder — {curTemplate.label} Template</p>
+            <input value={cv.title} onChange={e => update('title', e.target.value)} aria-label="CV title" className="w-48 border-none bg-transparent text-2xl font-bold text-white placeholder:text-white/50 focus:outline-none" />
+            <p className="text-sm text-emerald-100">Your career story, beautifully presented · {curTemplate.label} template</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <button onClick={handleDownload} className="btn-secondary text-sm flex items-center gap-1.5"><FiDownload /> PDF</button>
-          <button onClick={handlePrint} className="btn-secondary text-sm flex items-center gap-1.5"><FiPrinter /> Print</button>
-          <button onClick={handleSave} className="btn-primary flex items-center gap-2"><FiSave /> {savingMsg || 'Save'}</button>
+          <button onClick={handleDownload} className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/20"><FiDownload /> PDF</button>
+          <button onClick={handlePrint} className="flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/20"><FiPrinter /> Print</button>
+          <button onClick={handleSave} className="flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-bold text-emerald-900 shadow transition hover:bg-emerald-50"><FiSave /> {savingMsg || 'Save CV'}</button>
         </div>
       </div>
+      </div>
 
-      <div className="flex gap-2 flex-wrap border-b border-slate-200 dark:border-slate-700 pb-4">
+      <div className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
         {tabs.map(tab => (
-          <button key={tab} onClick={() => setActiveTab(tab)} className={`px-4 py-2 rounded-lg text-sm font-medium capitalize transition ${activeTab === tab ? 'bg-green-600 text-white' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>{tab}</button>
+          <button key={tab} onClick={() => setActiveTab(tab)} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold capitalize transition ${activeTab === tab ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/15' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}>{tab}</button>
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-3 mb-4">
-        <span className="text-sm text-slate-500 self-center">Template:</span>
-        {templates.map(t => (
-          <button key={t.value} onClick={() => update('template', t.value)} className={`px-4 py-2 rounded-lg text-sm font-medium border-2 transition ${cv.template === t.value ? 'border-green-600 bg-green-50 text-green-700' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300'}`}>
-            {t.label}
-          </button>
-        ))}
-        <div className="flex items-center gap-2 ml-4">
-          <label className="text-sm text-slate-500">Color:</label>
-          <input type="color" value={cv.color} onChange={e => update('color', e.target.value)} className="w-8 h-8 rounded cursor-pointer" />
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Choose your style</h2><p className="mt-1 text-sm text-slate-500">Switch anytime. Your information stays in place.</p></div><label className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">Accent color<input aria-label="Template accent color" type="color" value={cv.color} onChange={e => update('color', e.target.value)} className="h-9 w-10 cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800" /></label></div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-10">
+          {templates.map((t, i) => (
+            <button key={t.value} onClick={() => update('template', t.value)} aria-pressed={cv.template === t.value} className={`group rounded-2xl border p-2 text-left transition ${cv.template === t.value ? 'border-emerald-600 bg-emerald-50/60 ring-2 ring-emerald-600/15 dark:bg-emerald-950/30' : 'border-slate-200 hover:border-emerald-300 dark:border-slate-700'}`}>
+              <div className="mb-2 aspect-[.76] overflow-hidden rounded-xl bg-slate-100 p-2 dark:bg-slate-800"><div className="h-full rounded-sm bg-white p-2 shadow-sm dark:bg-slate-950"><div className={`h-1.5 w-2/3 rounded ${['bg-emerald-700','bg-slate-400','bg-slate-700','bg-slate-300','bg-slate-900','bg-violet-500'][i]}`} /><div className={`mt-2 h-1 w-1/2 rounded ${i === 1 || i === 3 ? 'bg-slate-200' : 'bg-slate-100'}`} /><div className="mt-3 space-y-1"><div className="h-1 rounded bg-slate-100"/><div className="h-1 w-4/5 rounded bg-slate-100"/><div className="h-1 w-3/5 rounded bg-slate-100"/></div><div className="mt-3 h-1 w-2/5 rounded bg-slate-200"/><div className="mt-2 space-y-1"><div className="h-1 rounded bg-slate-100"/><div className="h-1 w-4/5 rounded bg-slate-100"/></div></div></div>
+              <span className="block text-sm font-bold">{t.label}</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-500">{t.desc}</span>
+            </button>
+          ))}
         </div>
       </div>
 

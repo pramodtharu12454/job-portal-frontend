@@ -19,10 +19,10 @@ export default function AdminDashboard() {
   </div>;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-        <p className="text-slate-500 dark:text-slate-400">Full platform overview and management</p>
+    <div className="space-y-7">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#102e3a] via-slate-800 to-indigo-900 px-6 py-7 text-white shadow-xl shadow-slate-950/10 sm:px-8 sm:py-9">
+        <div className="absolute -right-8 -top-28 h-72 w-72 rounded-full border-[36px] border-white/[.06]" />
+        <div className="relative"><p className="text-xs font-bold uppercase tracking-[.18em] text-sky-200">Platform command center</p><h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Admin overview</h1><p className="mt-2 text-sm text-slate-300">A live snapshot of your community, openings, and hiring activity.</p></div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -32,8 +32,8 @@ export default function AdminDashboard() {
           { label: 'Total Jobs', value: stats.totalJobs, icon: FiBriefcase, color: 'text-green-600 bg-green-100 dark:bg-green-900/50' },
           { label: 'Applications', value: stats.totalApplications, icon: FiFileText, color: 'text-orange-600 bg-orange-100 dark:bg-orange-900/50' },
         ].map((stat, i) => (
-          <div key={i} className="card flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.color}`}>
+          <div key={i} className="card card-hover flex items-center gap-4">
+            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${stat.color}`}>
               <stat.icon className="text-xl" />
             </div>
             <div>
@@ -45,7 +45,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <div className="card">
+        <div className="card card-hover">
           <h2 className="font-semibold mb-4">Jobs by Status</h2>
           <div className="space-y-3">
             {stats.jobsByStatus?.map((item: any) => (
@@ -56,7 +56,7 @@ export default function AdminDashboard() {
             ))}
           </div>
         </div>
-        <div className="card">
+        <div className="card card-hover">
           <h2 className="font-semibold mb-4">Applications by Status</h2>
           <div className="space-y-3">
             {stats.applicationsByStatus?.map((item: any) => (
@@ -69,7 +69,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="card">
+      <div className="card card-hover">
         <h2 className="font-semibold mb-4">Monthly Applications</h2>
         <div className="flex items-end gap-3 h-40">
           {stats.monthlyStats?.map((item: any) => {

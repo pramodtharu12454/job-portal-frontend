@@ -55,7 +55,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
 
   const sidebarContent = (
     <>
-      <div className="p-5 border-b border-slate-100 dark:border-slate-800">
+      <div className="px-5 pb-5 pt-6">
         <Link href="/" onClick={handleNav} className="flex items-center gap-2">
           <div className="w-9 h-9 bg-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-emerald-600/20">
             <FiBriefcase className="text-white" />
@@ -64,7 +64,8 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         </Link>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+      <div className="px-5 pb-2 pt-4 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">Workspace</div>
+      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 pb-5">
         {links.map((link) => {
           const isActive = pathname === link.href || pathname.startsWith(link.href + '/');
           return (
@@ -81,9 +82,9 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-100 dark:border-slate-800">
+      <div className="p-4">
         {user && (
-          <div className="mb-3 flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/70">
+          <div className="mb-3 flex items-center gap-3 rounded-2xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white px-3 py-3 dark:border-slate-800 dark:from-slate-900 dark:to-slate-800">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">{`${user.profile?.firstName?.[0] || ''}${user.profile?.lastName?.[0] || ''}`.toUpperCase() || user.email?.[0]?.toUpperCase()}</div>
             <div className="min-w-0">
             <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
@@ -113,13 +114,13 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      <aside className="hidden lg:flex lg:flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-700 min-h-screen fixed left-0 top-0 z-40">
+      <aside className="hidden lg:flex lg:flex-col w-[272px] bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl border-r border-slate-200/80 dark:border-slate-800 min-h-screen fixed left-0 top-0 z-40">
         {sidebarContent}
       </aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-          <aside className="relative w-64 bg-white dark:bg-slate-900 h-full flex flex-col">
+          <aside className="relative w-[288px] bg-white dark:bg-slate-950 h-full flex flex-col shadow-2xl">
             {sidebarContent}
           </aside>
         </div>

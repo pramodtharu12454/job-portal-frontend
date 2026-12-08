@@ -16,15 +16,17 @@
 }
 
 :root {
-  --background: #f7f9f7;
-  --foreground: #17231e;
+  --background: #f5f8f6;
+  --foreground: #14251f;
   --primary: #087f5b;
-  --primary-hover: #066b4c;
-  --secondary: #64736c;
-  --accent: #e9f5ef;
-  --border: #e2e9e5;
+  --primary-hover: #066449;
+  --secondary: #64756d;
+  --accent: #e8f5ee;
+  --border: #e1e9e4;
   --card: #ffffff;
-  --card-hover: #f3f8f5;
+  --card-hover: #f2f8f4;
+  --pointer-x: 50vw;
+  --pointer-y: 35vh;
 }
 
 .dark {
@@ -46,17 +48,40 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection { background: #bcebd2; color: #103d2e; }
+
+.dashboard-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(540px circle at var(--pointer-x) var(--pointer-y), rgba(16, 185, 129, .075), transparent 68%);
+  transition: opacity .35s ease;
+}
+
+.animate-page-in { animation: page-enter .45s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .dashboard-aura { display: none; }
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--secondary) transparent;
 }
 
 @utility btn-primary {
-  @apply bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:shadow-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
 @utility btn-secondary {
-  @apply bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-6 py-2.5 rounded-lg font-medium transition-all duration-200;
+  @apply bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 px-5 py-2.5 rounded-xl font-semibold transition-all duration-200;
 }
 
 @utility btn-danger {
@@ -64,19 +89,19 @@ body {
 }
 
 @utility btn-outline {
-  @apply border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white px-6 py-2.5 rounded-lg font-medium transition-all duration-200;
+  @apply border border-emerald-700 text-emerald-700 hover:bg-emerald-700 hover:text-white px-6 py-2.5 rounded-xl font-semibold transition-all duration-200;
 }
 
 @utility input-field {
-  @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200;
+  @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/15 focus:border-emerald-500 transition-all duration-200;
 }
 
 @utility card {
-  @apply bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6;
+  @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-200/90 dark:border-slate-800 p-6 transition-all duration-300;
 }
 
 @utility card-hover {
-  @apply hover:shadow-md hover:border-green-300 dark:hover:border-green-600 transition-all duration-200;
+  @apply hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/[.06] hover:border-emerald-300 dark:hover:border-emerald-700 transition-all duration-300;
 }
 
 @utility badge {
