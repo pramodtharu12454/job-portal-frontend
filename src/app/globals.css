@@ -16,15 +16,15 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #16a34a;
-  --primary-hover: #15803d;
-  --secondary: #64748b;
-  --accent: #f0fdf4;
-  --border: #e2e8f0;
+  --background: #f7f9f7;
+  --foreground: #17231e;
+  --primary: #087f5b;
+  --primary-hover: #066b4c;
+  --secondary: #64736c;
+  --accent: #e9f5ef;
+  --border: #e2e9e5;
   --card: #ffffff;
-  --card-hover: #f8fafc;
+  --card-hover: #f3f8f5;
 }
 
 .dark {
@@ -43,6 +43,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -71,7 +72,7 @@ body {
 }
 
 @utility card {
-  @apply bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6;
+  @apply bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6;
 }
 
 @utility card-hover {
@@ -103,9 +104,9 @@ body {
 }
 
 @utility sidebar-link {
-  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-600 dark:hover:text-green-400 transition-all duration-200;
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-700 dark:hover:text-emerald-400 transition-all duration-200;
 }
 
 @utility sidebar-link-active {
-  @apply bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 font-medium;
+  @apply bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 font-semibold;
 }
