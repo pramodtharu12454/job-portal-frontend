@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { cvAPI, uploadAPI } from '@/lib/api';
-import { FiSave, FiArrowLeft, FiPlus, FiTrash2, FiDownload, FiPrinter, FiCamera } from 'react-icons/fi';
+import { FiSave, FiArrowLeft, FiPlus, FiTrash2, FiDownload, FiPrinter, FiCamera, FiBriefcase, FiBookOpen, FiCalendar } from 'react-icons/fi';
 import ModernTemplate from '@/components/cv-templates/ModernTemplate';
 import ClassicTemplate from '@/components/cv-templates/ClassicTemplate';
 import EuropeanTemplate from '@/components/cv-templates/EuropeanTemplate';
@@ -219,29 +219,32 @@ export default function CVEditor() {
           {activeTab === 'experience' && (
             <div className="card space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Work Experience</h3>
-                <button onClick={() => addItem('experience', { company: '', position: '', location: '', startDate: '', endDate: '', current: false, description: '' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add</button>
+                <div><h3 className="font-bold">Work Experience</h3><p className="mt-1 text-xs text-slate-500">Add your recent roles and key contributions.</p></div>
+                <button onClick={() => addItem('experience', { company: '', position: '', location: '', startDate: '', endDate: '', current: false, description: '' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add role</button>
               </div>
               {cv.experience.map((exp: any, i: number) => (
-                <div key={i} className="p-4 rounded-lg bg-slate-50 dark:bg-slate-700/50 space-y-3">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">Experience #{i + 1}</span>
-                    <button onClick={() => removeItem('experience', i)} className="text-red-500"><FiTrash2 /></button>
+                <div key={i} className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/40 sm:p-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300"><FiBriefcase /></span><div><span className="block text-sm font-bold">Experience #{i + 1}</span><span className="text-xs text-slate-500">Role details</span></div></div>
+                    <button aria-label={`Remove experience ${i + 1}`} onClick={() => removeItem('experience', i)} className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950"><FiTrash2 /></button>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <input value={exp.company} onChange={e => updateItem('experience', i, 'company', e.target.value)} className="input-field text-sm" placeholder="Company" />
-                    <input value={exp.position} onChange={e => updateItem('experience', i, 'position', e.target.value)} className="input-field text-sm" placeholder="Position" />
-                    <input value={exp.location} onChange={e => updateItem('experience', i, 'location', e.target.value)} className="input-field text-sm" placeholder="Location" />
-                    <div className="flex gap-2">
-                      <input type="date" value={exp.startDate} onChange={e => updateItem('experience', i, 'startDate', e.target.value)} className="input-field text-sm flex-1" />
-                      {!exp.current && <input type="date" value={exp.endDate} onChange={e => updateItem('experience', i, 'endDate', e.target.value)} className="input-field text-sm flex-1" />}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Position<input value={exp.position} onChange={e => updateItem('experience', i, 'position', e.target.value)} className="input-field text-sm font-normal" placeholder="e.g. Product Designer" /></label>
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Company<input value={exp.company} onChange={e => updateItem('experience', i, 'company', e.target.value)} className="input-field text-sm font-normal" placeholder="Company name" /></label>
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 sm:col-span-2">Location<input value={exp.location} onChange={e => updateItem('experience', i, 'location', e.target.value)} className="input-field text-sm font-normal" placeholder="City, country or remote" /></label>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                    <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500"><FiCalendar className="text-emerald-700" /> Employment period</div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Start date<input type="date" value={exp.startDate} onChange={e => updateItem('experience', i, 'startDate', e.target.value)} className="input-field text-sm font-normal" /></label>
+                      <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">End date<input type="date" value={exp.endDate} disabled={exp.current} onChange={e => updateItem('experience', i, 'endDate', e.target.value)} className="input-field text-sm font-normal disabled:cursor-not-allowed disabled:opacity-50" /></label>
                     </div>
-                    <label className="flex items-center gap-2 text-sm col-span-2">
-                      <input type="checkbox" checked={exp.current} onChange={e => updateItem('experience', i, 'current', e.target.checked)} className="rounded" />
-                      Current position
+                    <label className="mt-3 flex cursor-pointer items-center gap-3 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">
+                      <input type="checkbox" checked={exp.current} onChange={e => updateItem('experience', i, 'current', e.target.checked)} className="h-4 w-4 accent-emerald-700" />
+                      <span><span className="block">I currently work here</span><span className="text-xs font-normal text-emerald-700/80 dark:text-emerald-300/80">End date is not needed for your current role.</span></span>
                     </label>
-                    <textarea value={exp.description} onChange={e => updateItem('experience', i, 'description', e.target.value)} className="input-field text-sm col-span-2 h-20" placeholder="Description" />
                   </div>
+                  <label className="block space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Highlights and responsibilities<textarea value={exp.description} onChange={e => updateItem('experience', i, 'description', e.target.value)} className="input-field min-h-24 resize-y text-sm font-normal" placeholder="Share your impact, achievements, and key responsibilities…" /></label>
                 </div>
               ))}
             </div>
@@ -250,25 +253,28 @@ export default function CVEditor() {
           {activeTab === 'education' && (
             <div className="card space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Education</h3>
-                <button onClick={() => addItem('education', { institution: '', degree: '', field: '', startDate: '', endDate: '', grade: '' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add</button>
+                <div><h3 className="font-bold">Education</h3><p className="mt-1 text-xs text-slate-500">Show the qualifications that support your next step.</p></div>
+                <button onClick={() => addItem('education', { institution: '', degree: '', field: '', startDate: '', endDate: '', grade: '' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add education</button>
               </div>
               {cv.education.map((edu: any, i: number) => (
-                <div key={i} className="p-4 rounded-lg bg-slate-50 dark:bg-slate-700/50 space-y-3">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">Education #{i + 1}</span>
-                    <button onClick={() => removeItem('education', i)} className="text-red-500"><FiTrash2 /></button>
+                <div key={i} className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/40 sm:p-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300"><FiBookOpen /></span><div><span className="block text-sm font-bold">Education #{i + 1}</span><span className="text-xs text-slate-500">School and qualification</span></div></div>
+                    <button aria-label={`Remove education ${i + 1}`} onClick={() => removeItem('education', i)} className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950"><FiTrash2 /></button>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <input value={edu.institution} onChange={e => updateItem('education', i, 'institution', e.target.value)} className="input-field text-sm" placeholder="Institution" />
-                    <input value={edu.degree} onChange={e => updateItem('education', i, 'degree', e.target.value)} className="input-field text-sm" placeholder="Degree" />
-                    <input value={edu.field} onChange={e => updateItem('education', i, 'field', e.target.value)} className="input-field text-sm" placeholder="Field of Study" />
-                    <div className="flex gap-2">
-                      <input type="date" value={edu.startDate} onChange={e => updateItem('education', i, 'startDate', e.target.value)} className="input-field text-sm flex-1" />
-                      <input type="date" value={edu.endDate} onChange={e => updateItem('education', i, 'endDate', e.target.value)} className="input-field text-sm flex-1" />
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 sm:col-span-2">Institution<input value={edu.institution} onChange={e => updateItem('education', i, 'institution', e.target.value)} className="input-field text-sm font-normal" placeholder="School, college, or university" /></label>
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Degree or qualification<input value={edu.degree} onChange={e => updateItem('education', i, 'degree', e.target.value)} className="input-field text-sm font-normal" placeholder="e.g. Bachelor’s degree" /></label>
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Field of study<input value={edu.field} onChange={e => updateItem('education', i, 'field', e.target.value)} className="input-field text-sm font-normal" placeholder="e.g. Computer Science" /></label>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+                    <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500"><FiCalendar className="text-violet-700" /> Study period</div>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Start date<input type="date" value={edu.startDate} onChange={e => updateItem('education', i, 'startDate', e.target.value)} className="input-field text-sm font-normal" /></label>
+                      <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Graduation date<input type="date" value={edu.endDate} onChange={e => updateItem('education', i, 'endDate', e.target.value)} className="input-field text-sm font-normal" /></label>
                     </div>
-                    <input value={edu.grade} onChange={e => updateItem('education', i, 'grade', e.target.value)} className="input-field text-sm" placeholder="Grade/GPA" />
                   </div>
+                  <label className="block space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Grade or GPA <span className="font-normal text-slate-400">(optional)</span><input value={edu.grade} onChange={e => updateItem('education', i, 'grade', e.target.value)} className="input-field text-sm font-normal" placeholder="e.g. 3.8 GPA or First Class" /></label>
                 </div>
               ))}
             </div>
