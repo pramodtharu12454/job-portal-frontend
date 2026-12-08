@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { cvAPI, uploadAPI } from '@/lib/api';
-import { FiSave, FiArrowLeft, FiPlus, FiTrash2, FiDownload, FiPrinter, FiCamera, FiBriefcase, FiBookOpen, FiCalendar } from 'react-icons/fi';
+import { FiSave, FiArrowLeft, FiPlus, FiTrash2, FiDownload, FiPrinter, FiCamera, FiBriefcase, FiBookOpen, FiCalendar, FiGlobe } from 'react-icons/fi';
 import ModernTemplate from '@/components/cv-templates/ModernTemplate';
 import ClassicTemplate from '@/components/cv-templates/ClassicTemplate';
 import EuropeanTemplate from '@/components/cv-templates/EuropeanTemplate';
@@ -300,16 +300,16 @@ export default function CVEditor() {
           {activeTab === 'languages' && (
             <div className="card space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Languages</h3>
-                <button onClick={() => addItem('languages', { name: '', proficiency: 'Intermediate' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add</button>
+                <div><h3 className="font-bold">Languages</h3><p className="mt-1 text-xs text-slate-500">Share the languages you use and your comfort level.</p></div>
+                <button onClick={() => addItem('languages', { name: '', proficiency: 'Intermediate' })} className="btn-secondary text-sm flex items-center gap-1"><FiPlus /> Add language</button>
               </div>
               {cv.languages.map((lang: any, i: number) => (
-                <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50">
-                  <input value={lang.name} onChange={e => updateItem('languages', i, 'name', e.target.value)} className="input-field text-sm flex-1" placeholder="Language" />
-                  <select value={lang.proficiency} onChange={e => updateItem('languages', i, 'proficiency', e.target.value)} className="input-field text-sm">
-                    {['Beginner', 'Intermediate', 'Advanced', 'Native'].map(p => <option key={p}>{p}</option>)}
-                  </select>
-                  <button onClick={() => removeItem('languages', i)} className="text-red-500"><FiTrash2 /></button>
+                <div key={i} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/40">
+                  <div className="mb-4 flex items-center justify-between"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300"><FiGlobe /></span><div><span className="block text-sm font-bold">Language #{i + 1}</span><span className="text-xs text-slate-500">Language details</span></div></div><button aria-label={`Remove language ${i + 1}`} onClick={() => removeItem('languages', i)} className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950"><FiTrash2 /></button></div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Language<input value={lang.name} onChange={e => updateItem('languages', i, 'name', e.target.value)} className="input-field text-sm font-normal" placeholder="e.g. English" /></label>
+                    <label className="space-y-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Proficiency<select value={lang.proficiency} onChange={e => updateItem('languages', i, 'proficiency', e.target.value)} className="input-field text-sm font-normal">{['Beginner', 'Intermediate', 'Advanced', 'Native'].map(p => <option key={p}>{p}</option>)}</select></label>
+                  </div>
                 </div>
               ))}
             </div>
