@@ -167,26 +167,27 @@ export default function CVEditor() {
       </div>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 dark:border-slate-800 dark:bg-slate-900">
-        {tabs.map(tab => (
-          <button key={tab} onClick={() => setActiveTab(tab)} className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold capitalize transition ${activeTab === tab ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/15' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}>{tab}</button>
-        ))}
-      </div>
-
       <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-bold">Choose your style</h2><p className="mt-1 text-sm text-slate-500">Switch anytime. Your information stays in place.</p></div><label className="flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">Accent color<input aria-label="Template accent color" type="color" value={cv.color} onChange={e => update('color', e.target.value)} className="h-9 w-10 cursor-pointer rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-800" /></label></div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-10">
+        <div className="flex snap-x gap-3 overflow-x-auto pb-2">
           {templates.map((t, i) => (
-            <button key={t.value} onClick={() => update('template', t.value)} aria-pressed={cv.template === t.value} className={`group rounded-2xl border p-2 text-left transition ${cv.template === t.value ? 'border-emerald-600 bg-emerald-50/60 ring-2 ring-emerald-600/15 dark:bg-emerald-950/30' : 'border-slate-200 hover:border-emerald-300 dark:border-slate-700'}`}>
-              <div className="mb-2 aspect-[.76] overflow-hidden rounded-xl bg-slate-100 p-2 dark:bg-slate-800"><div className="h-full rounded-sm bg-white p-2 shadow-sm dark:bg-slate-950"><div className={`h-1.5 w-2/3 rounded ${['bg-emerald-700','bg-slate-400','bg-slate-700','bg-slate-300','bg-slate-900','bg-violet-500'][i]}`} /><div className={`mt-2 h-1 w-1/2 rounded ${i === 1 || i === 3 ? 'bg-slate-200' : 'bg-slate-100'}`} /><div className="mt-3 space-y-1"><div className="h-1 rounded bg-slate-100"/><div className="h-1 w-4/5 rounded bg-slate-100"/><div className="h-1 w-3/5 rounded bg-slate-100"/></div><div className="mt-3 h-1 w-2/5 rounded bg-slate-200"/><div className="mt-2 space-y-1"><div className="h-1 rounded bg-slate-100"/><div className="h-1 w-4/5 rounded bg-slate-100"/></div></div></div>
-              <span className="block text-sm font-bold">{t.label}</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-500">{t.desc}</span>
+            <button key={t.value} onClick={() => update('template', t.value)} aria-pressed={cv.template === t.value} className={`group w-[132px] flex-none snap-start rounded-xl border p-2 text-left transition ${cv.template === t.value ? 'border-emerald-600 bg-emerald-50/60 ring-2 ring-emerald-600/15 dark:bg-emerald-950/30' : 'border-slate-200 hover:border-emerald-300 dark:border-slate-700'}`}>
+              <div className="mb-2 h-[72px] overflow-hidden rounded-lg bg-slate-100 p-2 dark:bg-slate-800"><div className="h-full rounded-sm bg-white p-1.5 shadow-sm dark:bg-slate-950"><div className="h-1.5 w-2/3 rounded" style={{ backgroundColor: ['#087f5b','#94a3b8','#334155','#cbd5e1','#0f172a','#8b5cf6','#0f766e','#e11d48','#64748b','#111827'][i] }} /><div className="mt-1.5 h-1 w-1/2 rounded bg-slate-200" /><div className="mt-2 space-y-1"><div className="h-1 rounded bg-slate-100 dark:bg-slate-800"/><div className="h-1 w-4/5 rounded bg-slate-100 dark:bg-slate-800"/><div className="h-1 w-3/5 rounded bg-slate-100 dark:bg-slate-800"/></div></div></div>
+              <span className="block truncate text-xs font-bold">{t.label}</span><span className="mt-0.5 block truncate text-[9px] text-slate-500">{t.desc}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 space-y-4">
+      <div className="grid gap-5 lg:grid-cols-[180px_minmax(0,1fr)_minmax(340px,.9fr)]">
+        <nav aria-label="CV sections" className="card flex flex-col gap-1.5 p-3 lg:sticky lg:top-6 lg:h-fit">
+          <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">CV sections</p>
+          {tabs.map((tab, index) => (
+            <button key={tab} onClick={() => setActiveTab(tab)} aria-current={activeTab === tab ? 'page' : undefined} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold capitalize transition ${activeTab === tab ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/15' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}><span className={`flex h-6 w-6 items-center justify-center rounded-lg text-[10px] ${activeTab === tab ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}`}>{String(index + 1).padStart(2, '0')}</span>{tab}</button>
+          ))}
+        </nav>
+
+        <div className="min-w-0 space-y-4">
           {activeTab === 'personal' && (
             <div className="card space-y-4">
               <h3 className="font-semibold">Personal Information</h3>
@@ -356,8 +357,8 @@ export default function CVEditor() {
           )}
         </div>
 
-        <div className="lg:col-span-2">
-          <div className="card sticky top-6">
+        <div className="min-w-0">
+          <div className="card lg:sticky lg:top-6">
             <h3 className="font-semibold mb-4">Preview — {curTemplate.label}</h3>
             <div id="cv-preview" ref={previewRef} className="rounded-lg overflow-hidden shadow-sm border" style={{ width: '210mm', maxWidth: '100%', transform: 'scale(0.7)', transformOrigin: 'top left' }}>
               <TemplateComp cv={cv} />
